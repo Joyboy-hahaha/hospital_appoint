@@ -1,0 +1,29 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Choose your portal | MediConnect{% endblock %}
+{% block content %}
+<section class="selection-section selection-modern">
+    <div class="section-heading"><span class="eyebrow">WELCOME TO MEDICONNECT</span>
+        <h1>How would you like to continue?</h1>
+        <p>Choose the portal that matches your role to access your account.</p>
+    </div>
+    <div class="selection-grid">
+        <article class="selection-card role-card">
+            <div class="role-icon role-doctor">⚕</div><span class="role-kicker">FOR HEALTHCARE PROFESSIONALS</span>
+            <h2>Doctor</h2>
+            <p>Manage your professional profile, set your availability, and respond to patient appointment requests.</p>
+            <a href="{% url 'doctor_login' %}" class="button button-block">Continue as a doctor <span>→</span></a>
+            <p class="register-text">New to MediConnect? <a href="{% url 'doctor_register' %}">Create a doctor
+                    account</a></p>
+        </article>
+        <article class="selection-card role-card">
+            <div class="role-icon role-patient">♡</div><span class="role-kicker">FOR PEOPLE SEEKING CARE</span>
+            <h2>Patient</h2>
+            <p>Find healthcare professionals, request appointments, and keep track of your consultations.</p><a
+                href="{% url 'patient_login' %}" class="button button-block">Continue as a patient <span>→</span></a>
+            <p class="register-text">New to MediConnect? <a href="{% url 'patient_register' %}">Create a patient
+                    account</a></p>
+        </article>
+    </div>
+    <p class="selection-note">Your account information stays within your own portal.</p>
+</section>
+{% endblock %}

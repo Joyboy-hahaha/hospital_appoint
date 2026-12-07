@@ -1,0 +1,41 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Patient Dashboard | MediConnect{% endblock %}
+{% block content %}
+<section class="page-section dashboard-page">
+    <div class="container">
+        <div class="dashboard-welcome patient-welcome">
+            <div><span class="eyebrow">PATIENT PORTAL</span>
+                <h1>Welcome, {{ patient.full_name }}</h1>
+                <p>Your healthcare journey, organized in one place.</p>
+            </div>
+            <div class="welcome-mark">♡</div>
+        </div>
+        <div class="content-section-heading">
+            <div><span class="eyebrow">QUICK ACCESS</span>
+                <h2>What would you like to do?</h2>
+            </div>
+        </div>
+        <div class="dashboard-grid patient-dashboard-grid">
+            <a class="dashboard-card" href="{% url 'doctor_list' %}"><span class="card-icon">⌕</span>
+                <h2>Find a doctor</h2>
+                <p>Browse healthcare professionals and explore their specializations.</p><span class="card-link">Explore
+                    doctors →</span>
+            </a>
+            <a class="dashboard-card" href="{% url 'my_appointments' %}"><span class="card-icon">▦</span>
+                <h2>My appointments</h2>
+                <p>Review your upcoming, completed, and cancelled consultations.</p><span class="card-link">View
+                    appointments →</span>
+            </a>
+            <a class="dashboard-card" href="{% url 'patient_profile' %}"><span class="card-icon">♙</span>
+                <h2>My profile</h2>
+                <p>View your personal details and medical information.</p><span class="card-link">View profile →</span>
+            </a>
+        </div>
+        <div class="info-banner">
+            <div><strong>Taking care of your health starts with a step.</strong>
+                <p>Find a specialist and request an appointment at a time that works for you.</p>
+            </div><a href="{% url 'doctor_list' %}" class="text-link">Find a specialist →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

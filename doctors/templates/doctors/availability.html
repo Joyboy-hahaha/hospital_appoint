@@ -1,0 +1,54 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Working Hours | MediConnect{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow-container">
+        <div class="page-heading">
+            <div><span class="eyebrow">SCHEDULE SETTINGS</span>
+                <h1>My working hours</h1>
+                <p>Set the times patients can request appointments.</p>
+            </div><a href="{% url 'doctor_profile' user.username %}" class="text-link">← Dashboard</a>
+        </div>
+        <form method="POST" class="surface-card">{% csrf_token %}<h2 class="form-section-title">Add availability</h2>
+            <div class="form-grid">
+                <div class="form-group"><label for="weekday">Day</label>
+                    <select id="weekday" name="weekday">
+                        {% for value, label in days %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor%}
+                    </select>
+                </div>
+                <div class="form-group"><label for="slot_minutes">Appointment length (minutes)</label><input
+                        id="slot_minutes" type="number" name="slot_minutes" value="30" min="5" max="240" required></div>
+                <div class="form-group"><label for="start_time">Start time</label><input id="start_time" type="time"
+                        name="start_time" value="09:00" required></div>
+                <div class="form-group"><label for="end_time">End time</label><input id="end_time" type="time"
+                        name="end_time" value="13:00" required></div>
+            </div><button type="submit" class="button">Add working hours</button>
+        </form>
+        <div class="surface-card schedule-card">
+            <h2 class="form-section-title">Current schedule</h2>
+            {% for r in rules %}
+            <div class="schedule-row">
+                <div><strong>{{ r.get_weekday_display }}</strong>
+                    <span>
+                        {{ r.start_time|time:"H:i" }} – {{r.end_time|time:"H:i" }} · {{ r.slot_minutes }} min slots
+                    </span>
+                    </div>
+                <form method="POST" action="{% url 'delete_availability' r.pk %}" data-confirm="Remove this availability period?">
+                    {% csrf_token %}
+                    <button
+                        class="button button-danger button-small" type="submit">Remove
+                    </button>
+                </form>
+            </div>
+            {% empty %}
+            <div class="empty-inline">
+                <strong>No working hours added</strong>
+                <p>Add a schedule above to let patients book appointments.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

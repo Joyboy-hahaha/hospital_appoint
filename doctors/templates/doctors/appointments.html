@@ -1,0 +1,137 @@
+
+{% extends 'doctors/base.html' %}
+
+{% block title %}Appointments | MediConnect{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">DOCTOR PORTAL</span>
+                <h1>Patient appointments</h1>
+                <p>Review requests and update consultation status.</p>
+            </div>
+
+            <a href="{% url 'doctor_profile' user.username %}" class="text-link">
+                ← Dashboard
+            </a>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+                        <td>
+                            {{ a.date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ a.start_time|time:"H:i" }} –
+                            {{ a.end_time|time:"H:i" }}
+                        </td>
+
+                        <td>
+                            <strong>{{ a.patient.full_name }}</strong>
+                            <small class="table-subtext">
+                                {{ a.patient.phone }}
+                            </small>
+                        </td>
+
+                        <td>
+                            {{ a.reason|default:"Not provided" }}
+                        </td>
+
+                        <td>
+                            <span class="status-pill status-{{ a.status }}">
+                                {{ a.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td class="action-cell">
+
+                            <!-- Confirm Appointment -->
+                            {% if a.status == 'pending' %}
+                            <form method="POST"
+                                  action="{% url 'update_appointment_status' a.pk %}">
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="confirmed">
+
+                                <button class="button button-small" type="submit">
+                                    Confirm
+                                </button>
+                            </form>
+
+                            <!-- Complete Appointment -->
+                            {% elif a.status == 'confirmed' %}
+                            <form method="POST"
+                                  action="{% url 'update_appointment_status' a.pk %}">
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="completed">
+
+                                <button class="button button-small" type="submit">
+                                    Complete
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <!-- Cancel Appointment -->
+                            {% if a.status == 'pending' or a.status == 'confirmed' %}
+                            <form method="POST"
+                                  action="{% url 'update_appointment_status' a.pk %}"
+                                  data-confirm="Cancel this appointment?">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="cancelled">
+
+                                <button class="button button-danger button-small"
+                                        type="submit">
+                                    Cancel
+                                </button>
+                            </form>
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-table">
+                                <strong>No appointments yet</strong>
+                                <p>New patient requests will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

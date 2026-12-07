@@ -1,0 +1,496 @@
+{% extends 'doctors/base.html' %}
+
+{% block title %}MediConnect | Healthcare, connected{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-intro-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        max-width: 1160px;
+        margin: -28px auto 0;
+        padding: 0 22px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .intro-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 22px;
+        border: 1px solid #e4edf5;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(16, 42, 67, .07);
+    }
+
+    .intro-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #eaf4ff;
+        color: #176fc1;
+        font-size: 22px;
+    }
+
+    .intro-item strong,
+    .intro-item small {
+        display: block;
+    }
+
+    .intro-item strong {
+        color: #153653;
+        font-size: 13px;
+    }
+
+    .intro-item small {
+        margin-top: 4px;
+        color: #7b8da0;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .home-section {
+        padding: 88px 22px;
+    }
+
+    .home-section-soft {
+        background: #f5f9fc;
+    }
+
+    .home-section .container {
+        max-width: 1160px;
+    }
+
+    .home-section-heading {
+        max-width: 690px;
+        margin: 0 auto 42px;
+        text-align: center;
+    }
+
+    .home-section-heading h2 {
+        margin: 10px 0 12px;
+        color: #102f4b;
+        font-family: Manrope, sans-serif;
+        font-size: clamp(28px, 3.6vw, 39px);
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+    }
+
+    .home-section-heading p {
+        margin: 0;
+        color: #75889b;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .journey-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .journey-card {
+        position: relative;
+        padding: 30px;
+        border: 1px solid #e3ebf2;
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(16, 42, 67, .04);
+    }
+
+    .journey-step {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        border-radius: 11px;
+        background: #eaf4ff;
+        color: #176fc1;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .journey-card h3 {
+        margin: 20px 0 9px;
+        color: #153653;
+        font-family: Manrope, sans-serif;
+        font-size: 18px;
+    }
+
+    .journey-card p {
+        margin: 0;
+        color: #75889b;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .audience-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .audience-card {
+        padding: 34px;
+        border: 1px solid #e2ebf3;
+        border-radius: 21px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(16, 42, 67, .045);
+    }
+
+    .audience-card-doctor {
+        background: linear-gradient(145deg, #f0f7ff, #fff 70%);
+    }
+
+    .audience-card-patient {
+        background: linear-gradient(145deg, #effaf7, #fff 70%);
+    }
+
+    .audience-symbol {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 22px;
+        border-radius: 16px;
+        background: #e1efff;
+        color: #176fc1;
+        font-size: 27px;
+    }
+
+    .audience-card-patient .audience-symbol {
+        background: #def4ed;
+        color: #218e79;
+    }
+
+    .audience-card h3 {
+        margin: 0 0 10px;
+        color: #153653;
+        font-family: Manrope, sans-serif;
+        font-size: 22px;
+    }
+
+    .audience-card>p {
+        margin: 0 0 20px;
+        color: #75889b;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .audience-list {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 25px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .audience-list li {
+        display: flex;
+        gap: 10px;
+        color: #405a70;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .audience-list li span {
+        color: #229878;
+        font-weight: 800;
+    }
+
+    .home-values-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .home-value {
+        padding: 24px 21px;
+        border: 1px solid #e4edf5;
+        border-radius: 16px;
+        background: #fff;
+    }
+
+    .home-value-icon {
+        margin-bottom: 15px;
+        color: #176fc1;
+        font-size: 25px;
+    }
+
+    .home-value h3 {
+        margin: 0 0 8px;
+        color: #153653;
+        font-size: 14px;
+    }
+
+    .home-value p {
+        margin: 0;
+        color: #7b8da0;
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .home-faq {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .home-faq details {
+        padding: 19px 21px;
+        border: 1px solid #e3ebf2;
+        border-radius: 13px;
+        background: #fff;
+    }
+
+    .home-faq details+details {
+        margin-top: 12px;
+    }
+
+    .home-faq summary {
+        color: #173a58;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .home-faq details p {
+        margin: 12px 0 0;
+        color: #75889b;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    @media (max-width: 850px) {
+        .home-intro-strip {
+            grid-template-columns: 1fr;
+            margin: 20px auto 0;
+        }
+
+        .journey-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .home-values-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .home-section {
+            padding: 65px 18px;
+        }
+
+        .audience-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .audience-card {
+            padding: 27px;
+        }
+
+        .home-values-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .home-section-heading {
+            margin-bottom: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero hero-modern">
+    <div class="hero-content">
+        <span class="hero-tag"><span class="pulse-dot"></span> HEALTHCARE, MADE MORE HUMAN</span>
+        <h1>Care that connects.<br><span>Appointments made simple.</span></h1>
+        <p>Finding the right doctor and arranging a visit should feel simple. MediConnect brings patients and healthcare
+            professionals together in one organized place.</p>
+        <div class="hero-actions">
+            <a href="{% url 'select_login' %}" class="button button-large">Get started <span>→</span></a>
+            <a href="#how-it-works" class="hero-secondary">Discover how it works <span>↓</span></a>
+        </div>
+        <div class="hero-trust">
+            <div class="trust-avatars"><span>✚</span><span>♡</span><span>+</span></div>
+            <div><strong>One connected experience</strong><small>For patients and healthcare professionals</small></div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-cross">✚</div>
+        <div class="floating-card floating-card-top">
+            <span class="floating-icon">✓</span>
+            <div><strong>Easy booking</strong><small>Choose a time that works</small></div>
+        </div>
+        <div class="floating-card floating-card-bottom">
+            <span class="floating-icon calendar-icon">▦</span>
+            <div><strong>Stay organized</strong><small>Your appointments in one place</small></div>
+        </div>
+        <div class="visual-caption"><span>MEDICONNECT</span><strong>Better access to care starts here.</strong></div>
+    </div>
+</section>
+
+<div class="home-intro-strip">
+    <div class="intro-item">
+        <span class="intro-icon">⌕</span>
+        <div><strong>Find a doctor</strong><small>Explore available healthcare professionals.</small></div>
+    </div>
+    <div class="intro-item">
+        <span class="intro-icon">▦</span>
+        <div><strong>Request an appointment</strong><small>Choose a suitable day and available time.</small></div>
+    </div>
+    <div class="intro-item">
+        <span class="intro-icon">♡</span>
+        <div><strong>Manage your visits</strong><small>Keep appointment information together.</small></div>
+    </div>
+</div>
+
+<section class="home-section" id="how-it-works">
+    <div class="container">
+        <div class="home-section-heading">
+            <span class="eyebrow">A SIMPLE JOURNEY</span>
+            <h2>Getting started takes just a few steps.</h2>
+            <p>Whether you are looking for a doctor or managing a practice, MediConnect helps keep the appointment
+                process clear and organized.</p>
+        </div>
+        <div class="journey-grid">
+            <article class="journey-card">
+                <span class="journey-step">01</span>
+                <h3>Create your account</h3>
+                <p>Choose the patient or doctor portal and sign in to your own account to access the features designed
+                    for your role.</p>
+            </article>
+            <article class="journey-card">
+                <span class="journey-step">02</span>
+                <h3>Find a suitable time</h3>
+                <p>Patients can explore doctor information and request an available appointment. Doctors can manage
+                    their working hours.</p>
+            </article>
+            <article class="journey-card">
+                <span class="journey-step">03</span>
+                <h3>Keep track of appointments</h3>
+                <p>Check appointment details and follow the status of requests from your dashboard.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="home-section home-section-soft">
+    <div class="container">
+        <div class="home-section-heading">
+            <span class="eyebrow">DESIGNED FOR BOTH SIDES OF CARE</span>
+            <h2>A helpful space for patients and doctors.</h2>
+            <p>Different needs, one connected appointment experience.</p>
+        </div>
+        <div class="audience-grid">
+            <article class="audience-card audience-card-patient">
+                <span class="audience-symbol">♡</span>
+                <h3>For patients</h3>
+                <p>Spend less time figuring out the appointment process and more time focusing on your next step in
+                    care.</p>
+                <ul class="audience-list">
+                    <li><span>✓</span> Browse doctor profiles and details</li>
+                    <li><span>✓</span> View available appointment times</li>
+                    <li><span>✓</span> Send appointment requests</li>
+                    <li><span>✓</span> Review appointment status and history</li>
+                </ul>
+                <a href="{% url 'select_login' %}" class="button">Patient portal <span>→</span></a>
+            </article>
+            <article class="audience-card audience-card-doctor">
+                <span class="audience-symbol">✚</span>
+                <h3>For doctors</h3>
+                <p>Keep your appointment schedule organized and make it easier to manage incoming patient requests.</p>
+                <ul class="audience-list">
+                    <li><span>✓</span> Set your working days and hours</li>
+                    <li><span>✓</span> Manage appointment requests</li>
+                    <li><span>✓</span> Review upcoming appointments</li>
+                    <li><span>✓</span> Maintain your professional profile</li>
+                </ul>
+                <a href="{% url 'select_login' %}" class="button button-outline">Doctor portal <span>→</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="container">
+        <div class="home-section-heading">
+            <span class="eyebrow">WHY MEDICONNECT</span>
+            <h2>Less confusion. More clarity.</h2>
+            <p>Useful tools and a straightforward layout help make everyday appointment tasks easier to follow.</p>
+        </div>
+        <div class="home-values-grid">
+            <article class="home-value">
+                <div class="home-value-icon">◎</div>
+                <h3>Clear information</h3>
+                <p>Doctor details and appointment information are organized so they are easier to review.</p>
+            </article>
+            <article class="home-value">
+                <div class="home-value-icon">▦</div>
+                <h3>Simple scheduling</h3>
+                <p>Working hours and available slots help patients choose a suitable time to request.</p>
+            </article>
+            <article class="home-value">
+                <div class="home-value-icon">↻</div>
+                <h3>Appointment updates</h3>
+                <p>Follow appointment requests and check their latest status from your account.</p>
+            </article>
+            <article class="home-value">
+                <div class="home-value-icon">⌂</div>
+                <h3>One organized place</h3>
+                <p>Use your dashboard to reach the appointment and profile features relevant to you.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="home-section home-section-soft">
+    <div class="container">
+        <div class="home-section-heading">
+            <span class="eyebrow">GOOD TO KNOW</span>
+            <h2>Frequently asked questions.</h2>
+            <p>A quick overview of how the MediConnect appointment process works.</p>
+        </div>
+        <div class="home-faq">
+            <details>
+                <summary>How do I get started with MediConnect?</summary>
+                <p>Select Get started, choose the appropriate portal, and register or sign in to your account.</p>
+            </details>
+            <details>
+                <summary>Can I choose my appointment time?</summary>
+                <p>Patients can select from the available appointment times displayed for a doctor's schedule and submit
+                    a request.</p>
+            </details>
+            <details>
+                <summary>Is an appointment confirmed as soon as I request it?</summary>
+                <p>An appointment request may need the doctor's approval. Check its status from your patient dashboard.
+                </p>
+            </details>
+            <details>
+                <summary>Where can doctors manage their working hours?</summary>
+                <p>Doctors can sign in to their account and use the availability section to manage their working
+                    schedule.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="home-cta">
+    <div class="container home-cta-inner">
+        <div>
+            <span class="eyebrow">YOUR NEXT STEP</span>
+            <h2>Make your next appointment simpler.</h2>
+            <p>Sign in or create an account to get started with MediConnect.</p>
+        </div>
+        <a href="{% url 'select_login' %}" class="button button-light">Continue to MediConnect <span>→</span></a>
+    </div>
+</section>
+{% endblock %}

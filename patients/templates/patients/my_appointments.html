@@ -1,0 +1,90 @@
+{% extends 'doctors/base.html' %}
+
+{% block title %}My Appointments | MediConnect{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">YOUR HEALTHCARE</span>
+                <h1>My appointments</h1>
+                <p>Review and manage your consultation requests.</p>
+            </div>
+
+            <a href="{% url 'doctor_list' %}" class="button">
+                + Book appointment
+            </a>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+                        <td>{{ a.date|date:"d M Y" }}</td>
+
+                        <td>
+                            {{ a.start_time|time:"h:i A" }}
+                            –
+                            {{ a.end_time|time:"h:i A" }}
+                        </td>
+
+                        <td>
+                            <strong>Dr. {{ a.doctor.full_name }}</strong>
+                        </td>
+
+                        <td>{{ a.doctor.specialization }}</td>
+
+                        <td>
+                            <span class="status-pill status-{{ a.status }}">
+                                {{ a.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if a.status == 'pending' or a.status == 'confirmed' %}
+                            <form method="POST" action="{% url 'cancel_appointment' a.pk %}"
+                                data-confirm="Cancel this appointment?">
+                                {% csrf_token %}
+                                <button type="submit" class="button button-danger button-small">
+                                    Cancel
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-table">
+                                <strong>No appointments yet</strong>
+                                <p>Your booked consultations will appear here.</p>
+                                <a href="{% url 'doctor_list' %}" class="text-link">
+                                    Find a doctor →
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

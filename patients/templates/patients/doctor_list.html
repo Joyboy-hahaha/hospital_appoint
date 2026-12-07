@@ -1,0 +1,101 @@
+
+{% extends 'doctors/base.html' %}
+
+{% block title %}Find a Doctor | MediConnect{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">OUR SPECIALISTS</span>
+                <h1>Find the right doctor</h1>
+                <p>Search by doctor name or medical specialization.</p>
+            </div>
+
+            <a href="{% url 'patient_dashboard' %}" class="text-link">
+                ← Dashboard
+            </a>
+        </div>
+
+        <form method="GET" class="search-bar">
+            <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search doctors by name or specialty..."
+                aria-label="Search doctors"
+            >
+
+            <button class="button" type="submit">
+                <span>Search</span>
+            </button>
+        </form>
+
+        <div class="doctor-grid">
+            {% for doctor in doctors %}
+                <article class="doctor-card">
+
+                    {% if doctor.profile_image %}
+                        <img
+                            class="doctor-avatar"
+                            src="{{ doctor.profile_image.url }}"
+                            alt="{{ doctor.full_name }}"
+                        >
+                    {% else %}
+                        <div class="doctor-avatar avatar-placeholder">⚕</div>
+                    {% endif %}
+
+                    <span class="specialty-tag">
+                        {{ doctor.specialization }}
+                    </span>
+
+                    <h2>Dr. {{ doctor.full_name }}</h2>
+
+                    <p class="muted">
+                        {{ doctor.qualification }} ·
+                        {{ doctor.experience }} years experience
+                    </p>
+
+                    <p class="doctor-address">
+                        {{ doctor.address }}
+                    </p>
+
+                    <div class="availability-note">
+                        {% if doctor.next_slot %}
+                            <span class="availability-dot"></span>
+                            Next available
+                            {{ doctor.next_slot.0|date:"D, d M" }}
+                            at
+                            {{ doctor.next_slot.1|time:"H:i" }}
+                        {% else %}
+                            <span class="unavailable-dot"></span>
+                            No available slots
+                        {% endif %}
+                    </div>
+
+                    <a
+                        href="{% url 'book_appointment' doctor.id %}"
+                        class="button button-block"
+                    >
+                        View availability
+                    </a>
+
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <div>⌕</div>
+                    <h2>No doctors found</h2>
+                    <p>Try a different search term or check back later.</p>
+
+                    <a href="{% url 'doctor_list' %}" class="text-link">
+                        Clear search
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

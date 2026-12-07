@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b2545">
+    <title>{% block title %}MediConnect{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="{% url 'home' %}" class="logo"><span class="logo-mark">✚</span><span
+                    class="logo-name">Medi<span>Connect</span></span></a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                {% if user.is_authenticated %}
+                {% if user.doctor_profile %}
+                <a href="{% url 'doctor_profile' user.username %}">Dashboard</a>
+                <a href="{% url 'doctor_appointments' %}">Appointments</a>
+                {% elif user.patient_profile %}
+                <a href="{% url 'patient_dashboard' %}">Dashboard</a>
+                <a href="{% url 'doctor_list' %}">Find a doctor</a>
+                {% endif %}
+                <form action="{% url 'logout' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">Logout</button>
+                </form>
+                {% else %}
+                <a href="{% url 'select_login' %}" class="button button-small">Login</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    {% if messages %}
+    <div class="messages-container container" aria-live="polite">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="{% url 'home' %}" class="logo logo-light">✚ Medi<span>Connect</span></a>
+            <p>Making quality healthcare easier to access.</p>
+            <small>© 2026 MediConnect. All rights reserved.</small>
+        </div>
+    </footer>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

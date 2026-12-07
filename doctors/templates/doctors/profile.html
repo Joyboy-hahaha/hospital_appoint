@@ -1,0 +1,57 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Doctor Dashboard | MediConnect{% endblock %}
+{% block content %}
+<section class="page-section dashboard-page">
+    <div class="container">
+        <div class="dashboard-welcome doctor-welcome">
+            <div><span class="eyebrow">DOCTOR WORKSPACE</span>
+                <h1>Welcome, Dr. {{ doctor.full_name }}</h1>
+                <p>Your professional profile and practice tools, all in one place.</p>
+            </div>
+            <div class="welcome-mark">⚕</div>
+        </div>
+        <div class="quick-actions"><a href="{% url 'doctor_appointments' %}" class="quick-action"><span
+                    class="quick-icon">▦</span><span><strong>Appointments</strong><small>Review patient
+                        requests</small></span><b>→</b></a><a href="{% url 'manage_availability' %}"
+                class="quick-action"><span class="quick-icon">◷</span><span><strong>Working hours</strong><small>Manage
+                        your availability</small></span><b>→</b></a><a href="#profile-details"
+                class="quick-action"><span class="quick-icon">♙</span><span><strong>My profile</strong><small>View
+                        professional details</small></span><b>→</b></a></div>
+        <div class="content-section-heading" id="profile-details">
+            <div><span class="eyebrow">YOUR INFORMATION</span>
+                <h2>Professional profile</h2>
+            </div><span class="profile-status"><span></span> Account active</span>
+        </div>
+        <div class="profile-card profile-card-modern">
+            <div class="profile-photo">{% if doctor.profile_image %}<img src="{{ doctor.profile_image.url }}"
+                    alt="{{ doctor.full_name }}">{% else %}<div class="default-avatar">⚕</div>{% endif %}</div>
+            <div class="profile-information">
+                <h2>Dr. {{ doctor.full_name }}</h2><span class="specialization-badge">{{ doctor.specialization }}</span>
+                <div class="profile-details-grid">
+                    <div><label>Email address</label>
+                        <p>{{ doctor.email }}</p>
+                    </div>
+                    <div><label>Phone number</label>
+                        <p>{{ doctor.phone }}</p>
+                    </div>
+                    <div><label>Qualification</label>
+                        <p>{{ doctor.qualification }}</p>
+                    </div>
+                    <div><label>Experience</label>
+                        <p>{{ doctor.experience }} years</p>
+                    </div>
+                    <div><label>Username</label>
+                        <p>{{ doctor.user.username }}</p>
+                    </div>
+                    <div><label>Registered on</label>
+                        <p>{{ doctor.created_at|date:"d M Y" }}</p>
+                    </div>
+                    <div class="address-detail"><label>Address</label>
+                        <p>{{ doctor.address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

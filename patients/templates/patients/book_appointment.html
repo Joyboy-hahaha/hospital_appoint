@@ -1,0 +1,113 @@
+
+{% extends 'doctors/base.html' %}
+
+{% block title %}Book Appointment | MediConnect{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container narrow-container">
+
+        <a href="{% url 'doctor_list' %}" class="text-link back-link">
+            ← Back to doctors
+        </a>
+
+        <div class="booking-doctor">
+            {% if doctor.profile_image %}
+                <img
+                    class="doctor-avatar"
+                    src="{{ doctor.profile_image.url }}"
+                    alt="{{ doctor.full_name }}"
+                >
+            {% else %}
+                <div class="doctor-avatar avatar-placeholder">⚕</div>
+            {% endif %}
+
+            <div>
+                <span class="eyebrow">BOOK A CONSULTATION</span>
+                <h1>Dr. {{ doctor.full_name }}</h1>
+                <p>{{ doctor.specialization }} · {{ doctor.qualification }}</p>
+            </div>
+        </div>
+
+        <div class="surface-card">
+
+            <form method="GET" class="date-picker-form">
+                <div class="form-group">
+                    <label for="date">Choose appointment date</label>
+                    <input
+                        id="date"
+                        type="date"
+                        name="date"
+                        value="{{ selected|date:'Y-m-d' }}"
+                        min="{{ today|date:'Y-m-d' }}"
+                        max="{{ max_day|date:'Y-m-d' }}"
+                        onchange="this.form.submit()"
+                    >
+                </div>
+            </form>
+
+            <h2 class="form-section-title">Available times</h2>
+
+            <p class="muted">
+                {{ selected|date:"l, d F Y" }}
+            </p>
+
+            {% if slots %}
+
+                <form method="POST" class="booking-form">
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="date"
+                        value="{{ selected|date:'Y-m-d' }}"
+                    >
+
+                    <div class="slot-grid">
+                        {% for start, end in slots %}
+                            <label class="slot-option">
+                                <input
+                                    type="radio"
+                                    name="time"
+                                    value="{{ start|time:'H:i' }}"
+                                    required
+                                >
+                                <span>
+                                    {{ start|time:"H:i" }} – {{ end|time:"H:i" }}
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">
+                            Reason for visit
+                            <span class="muted">(optional)</span>
+                        </label>
+
+                        <textarea
+                            id="reason"
+                            name="reason"
+                            rows="3"
+                            placeholder="Briefly describe what you need help with"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="button button-block">
+                        Request appointment
+                    </button>
+                </form>
+
+            {% else %}
+
+                <div class="empty-inline">
+                    <strong>No available slots on this date.</strong>
+                    <p>Choose another date within the booking period.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+{% endblock %}

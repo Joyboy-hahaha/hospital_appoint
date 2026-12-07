@@ -1,0 +1,34 @@
+{% extends 'doctors/base.html' %}
+{% block title %}My Profile | MediConnect{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow-container">
+        <div class="page-heading">
+            <div><span class="eyebrow">PATIENT PROFILE</span>
+                <h1>Personal information</h1>
+                <p>Your account and medical details.</p>
+            </div><a class="button button-outline" href="{% url 'patient_dashboard' %}">Back to dashboard</a>
+        </div>
+        <div class="profile-panel">
+            <div class="profile-summary">
+                {% if patient.profile_image %}<img class="avatar avatar-large" src="{{ patient.profile_image.url }}"
+                    alt="{{ patient.full_name }}">{% else %}<div class="avatar avatar-large avatar-placeholder">♡</div>
+                {% endif %}
+                <div>
+                    <h2>{{ patient.full_name }}</h2><span class="status-pill">Patient account</span>
+                </div>
+            </div>
+            <div class="detail-grid">
+                <div><span>Email address</span><strong>{{ patient.email }}</strong></div>
+                <div><span>Username</span><strong>{{ patient.user.username }}</strong></div>
+                <div><span>Date of birth</span><strong>{{ patient.birth_date|date:"d M Y" }}</strong></div>
+                <div><span>Gender</span><strong>{{ patient.gender }}</strong></div>
+                <div><span>Phone</span><strong>{{ patient.phone }}</strong></div>
+                <div><span>Blood group</span><strong>{{ patient.blood_group }}</strong></div>
+                <div class="detail-wide"><span>Address</span><strong>{{ patient.address }}</strong></div>
+                <div><span>Member since</span><strong>{{ patient.created_at|date:"d M Y" }}</strong></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

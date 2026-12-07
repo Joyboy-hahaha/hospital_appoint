@@ -1,0 +1,19 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Doctor Login | MediConnect{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-symbol">⚕</div><span class="eyebrow">DOCTOR PORTAL</span>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage your profile and patient appointments.</p>
+        <form method="POST" class="form-stack">{% csrf_token %}
+            <div class="form-group"><label for="username">Username</label><input id="username" type="text"
+                    name="username" autocomplete="username" placeholder="Your username" required></div>
+            <div class="form-group"><label for="password">Password</label><input id="password" type="password"
+                    name="password" autocomplete="current-password" placeholder="Your password" required></div>
+            <button type="submit" class="button button-block">Sign in to dashboard</button>
+        </form>
+        <p class="auth-foot">New doctor? <a href="{% url 'doctor_register' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

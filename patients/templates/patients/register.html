@@ -1,0 +1,59 @@
+{% extends 'doctors/base.html' %}
+{% block title %}Patient Registration | MediConnect{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow-container">
+        <div class="section-heading"><span class="eyebrow">GET STARTED</span>
+            <h1>Create your patient account</h1>
+            <p>Enter your details to start managing your healthcare online.</p>
+        </div>
+        <form method="POST" enctype="multipart/form-data" class="surface-card">{% csrf_token %}
+            <h2 class="form-section-title">Account details</h2>
+            <div class="form-grid">
+                <div class="form-group"><label for="full_name">Full name</label><input id="full_name" type="text"
+                        name="full_name" required></div>
+                <div class="form-group"><label for="username">Username</label><input id="username" type="text"
+                        name="username" autocomplete="username" required></div>
+                <div class="form-group"><label for="email">Email address</label><input id="email" type="email"
+                        name="email" autocomplete="email" required></div>
+                <div class="form-group"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone"
+                        required></div>
+                <div class="form-group"><label for="password">Password</label><input id="password" type="password"
+                        name="password" autocomplete="new-password" minlength="8" required></div>
+                <div class="form-group"><label for="confirm_password">Confirm password</label><input
+                        id="confirm_password" type="password" name="confirm_password" autocomplete="new-password"
+                        minlength="8" required></div>
+            </div>
+            <h2 class="form-section-title">Personal and medical details</h2>
+            <div class="form-grid">
+                <div class="form-group"><label for="birth_date">Date of birth</label><input id="birth_date" type="date"
+                        name="birth_date" required></div>
+                <div class="form-group"><label for="gender">Gender</label><select id="gender" name="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select></div>
+                <div class="form-group"><label for="blood_group">Blood group</label><select id="blood_group"
+                        name="blood_group" required>
+                        <option value="">Select blood group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select></div>
+                <div class="form-group"><label for="profile_image">Profile image</label><input id="profile_image"
+                        type="file" name="profile_image" accept="image/*"></div>
+            </div>
+            <div class="form-group"><label for="address">Address</label><textarea id="address" name="address" rows="3"
+                    required></textarea></div>
+            <button type="submit" class="button button-block">Create patient account</button>
+            <p class="auth-foot">Already registered? <a href="{% url 'patient_login' %}">Sign in</a></p>
+        </form>
+    </div>
+</section>
+{% endblock %}
